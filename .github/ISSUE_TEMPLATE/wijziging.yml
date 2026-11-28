@@ -1,0 +1,50 @@
+name: Wijziging aan het Delivery Model
+description: Vraag een aanpassing aan. Claude maakt een voorstel, het LACE beoordeelt het.
+title: "@claude "
+labels: ["wijziging"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Beschrijf zo concreet mogelijk wat er moet veranderen. Laat **@claude** in de titel staan, dan maakt Claude een voorstel (pull request). Het LACE beoordeelt het voorstel; pas na goedkeuring staat het live.
+        Zet geen persoonsgegevens of vertrouwelijke informatie in dit verzoek: de site en dit verzoek zijn openbaar.
+  - type: input
+    id: pagina
+    attributes:
+      label: Welke pagina?
+      description: Plak de link (gebruik ‘Kopieer link’ op de pagina) of noem de pagina.
+      placeholder: https://pietermeijer91.github.io/EDM2/#ai/architects
+    validations:
+      required: true
+  - type: dropdown
+    id: weergave
+    attributes:
+      label: Welke weergave?
+      options:
+        - Basis EDSN
+        - AI-Native EDSN
+        - Beide
+    validations:
+      required: true
+  - type: textarea
+    id: wat
+    attributes:
+      label: Wat moet er veranderen?
+      placeholder: Bijvoorbeeld een tekst die niet meer klopt, een ontbrekende rol of een kapotte link.
+    validations:
+      required: true
+  - type: textarea
+    id: waarom
+    attributes:
+      label: Waarom?
+  - type: textarea
+    id: bron
+    attributes:
+      label: Bron (optioneel)
+      description: Een link of document waar de nieuwe inhoud op gebaseerd is. Claude schrijft het in eigen woorden.
+  - type: checkboxes
+    id: wow
+    attributes:
+      label: Verandert dit de werkwijze zelf?
+      options:
+        - label: Ja, dit gaat over een rol, event, mandaat of afspraak. Het LACE moet dit eerst inhoudelijk goedkeuren.

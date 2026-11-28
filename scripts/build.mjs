@@ -1,12 +1,15 @@
 // Bouwt src/ naar één zelfstandig bestand: index.html in de root van de repo.
 // Gebruik: npm run build   (eenmalig)   of   npm run dev   (opnieuw bouwen bij elke wijziging)
+//          npm run build:dev   (testversie in build/dev.html, met React-waarschuwingen, voor npm test)
 import * as esbuild from 'esbuild';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const watch = process.argv.includes('--watch');
+const dev = process.argv.includes('--dev');
+const out = dev ? resolve(root, 'build/dev.html') : resolve(root, 'index.html');
 
 const inline = {
   name: 'inline-html',
@@ -19,8 +22,9 @@ const inline = {
       const html = readFileSync(resolve(root, 'src/index.html'), 'utf8')
         .replace('/*__CSS__*/', () => css)
         .replace('/*__JS__*/', () => js);
-      writeFileSync(resolve(root, 'index.html'), html);
-      console.log(`index.html gebouwd (${Math.round(html.length / 1024)} KB)`);
+      if (dev) mkdirSync(resolve(root, 'build'), { recursive: true });
+      writeFileSync(out, html);
+      console.log(`${dev ? 'build/dev.html' : 'index.html'} gebouwd (${Math.round(html.length / 1024)} KB)`);
     });
   },
 };
@@ -28,13 +32,13 @@ const inline = {
 const options = {
   entryPoints: [resolve(root, 'src/main.jsx')],
   bundle: true,
-  minify: !watch,
+  minify: !watch && !dev,
   format: 'iife',
   jsx: 'automatic',
   target: ['es2020'],
   outdir: resolve(root, 'build'),
   write: false,
-  define: { 'process.env.NODE_ENV': watch ? '"development"' : '"production"' },
+  define: { 'process.env.NODE_ENV': watch || dev ? '"development"' : '"production"' },
   nodePaths: process.env.NODE_PATH ? process.env.NODE_PATH.split(':') : [],
   plugins: [inline],
   logLevel: 'warning',
