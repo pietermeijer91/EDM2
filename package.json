@@ -6,13 +6,16 @@
   "description": "EDSN Delivery Model: de Big Picture van onze werkwijze, gebouwd in React.",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "dev": "node scripts/build.mjs --watch"
+    "build:dev": "node scripts/build.mjs --dev",
+    "dev": "node scripts/build.mjs --watch",
+    "test": "node tests/inhoud.mjs && node tests/paginas.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "esbuild": "^0.28.0"
+    "esbuild": "^0.28.0",
+    "playwright": "^1.56.0"
   }
 }

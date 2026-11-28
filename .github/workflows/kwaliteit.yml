@@ -1,0 +1,36 @@
+# Kwaliteitsagent, deel 1: vaste controles bij elk voorstel (pull request) en bij elke wijziging op main.
+# Bouwt een testversie, controleert de inhoud op persoonsgegevens en losse eindjes,
+# opent alle pagina's in Basis en AI-Native EDSN en bewaart screenshots van de Big Picture.
+name: Kwaliteitscontrole
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['src/**', 'scripts/**', 'tests/**', 'kennisbank.md', 'package.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testen:
+    name: Pagina's en inhoud testen
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:dev
+      - run: npm test
+      - name: Screenshots bewaren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: build/screenshots/
+          if-no-files-found: ignore
