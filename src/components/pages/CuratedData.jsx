@@ -1,4 +1,5 @@
-import { DATA_INTRO, DATA_KINDS, DATA_TRAITS, DATA_CYCLE_STAGES, DATA_TYPES, DATA_CONNECTED, DATA_PRODUCTS, DATA_PRIORITY, DATA_QUALITY, DATA_OWNERSHIP, DATA_AI, DATA_SOURCES } from '../../content/curatedData.js';
+import { DATA_INTRO, DATA_KINDS, DATA_TRAITS, DATA_FLOW, DATA_TYPES, DATA_CONNECTED, DATA_PRODUCTS, DATA_PRIORITY, DATA_QUALITY, DATA_OWNERSHIP, DATA_AI, DATA_SOURCES } from '../../content/curatedData.js';
+import { useState } from 'react';
 import { AI, Section, Lead } from '../ai/parts.jsx';
 
 const TYPE_COLOR = { intent: AI.purple, context: AI.soft, spec: AI.deep, perf: AI.teal, feedback: '#2F7FC1' };
@@ -15,6 +16,69 @@ function Example({ children }) {
     <span style={{ fontSize: 12, lineHeight: 1.5, color: AI.deep, background: AI.lilac, borderRadius: 8, padding: '6px 10px' }}>
       <strong>Bij EDSN: </strong>{children}
     </span>
+  );
+}
+
+/** Plaat: curated data voedt elke stap van de cyclus. Hover of focus op een balk toont welke stappen hij voedt. */
+function DataFlow() {
+  const [hot, setHot] = useState(null);
+  const { nodes, bars } = DATA_FLOW;
+  const fed = new Set(hot ? bars.filter((b) => b[0] === hot).flatMap(([, , c, n]) => Array.from({ length: n }, (_, i) => c + i)) : []);
+  const pct = (c) => `${(c - 0.5) * 20}%`;
+  const rows = 4, rowH = 40, top = 104, busY = top + rows * (rowH + 8) + 26;
+  return (
+    <figure style={{ margin: 0, padding: '22px 18px 16px', borderRadius: 16, border: '1.5px solid #E1E6EE', background: '#FFFFFF', display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div style={{ position: 'relative', height: busY + 70 }}>
+        {/* verticale lijnen en de databus */}
+        <svg width="100%" height={busY + 2} style={{ position: 'absolute', inset: 0, overflow: 'visible' }} aria-hidden="true">
+          {nodes.map((_, i) => (
+            <line key={i} x1={pct(i + 1)} x2={pct(i + 1)} y1={88} y2={busY} stroke={fed.has(i + 1) ? AI.purple : AI.teal} strokeWidth={fed.has(i + 1) ? 3 : 2} />
+          ))}
+          <line x1={pct(1)} x2={pct(5)} y1={busY} y2={busY} stroke={AI.teal} strokeWidth="2" />
+        </svg>
+        {/* pijlpunten naar de stappen */}
+        {nodes.map((_, i) => (
+          <span key={i} aria-hidden="true" style={{ position: 'absolute', left: pct(i + 1), top: 80, transform: 'translateX(-50%)', width: 0, height: 0, borderLeft: '6px solid transparent', borderRight: '6px solid transparent', borderBottom: `9px solid ${fed.has(i + 1) ? AI.purple : AI.teal}` }} />
+        ))}
+        {/* stappen van de cyclus */}
+        {nodes.map(([t, s], i) => (
+          <div key={t} style={{ position: 'absolute', top: 0, left: `calc(${i * 20}% + 6px)`, width: 'calc(20% - 12px)', height: 80, boxSizing: 'border-box', padding: '6px 8px', borderRadius: 12,
+            background: fed.has(i + 1) ? AI.deep : AI.purple, boxShadow: fed.has(i + 1) ? `0 0 0 3px ${AI.lilacLine}` : 'none', transition: 'background .2s, box-shadow .2s',
+            color: '#FFFFFF', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 2 }}>
+            <strong style={{ fontSize: t.length > 30 ? 11 : 14, lineHeight: 1.2 }}>{t}</strong>
+            <span style={{ fontSize: 11, color: '#E4DAF7' }}>({s})</span>
+            {i < nodes.length - 1 ? <span aria-hidden="true" style={{ position: 'absolute', right: -13, top: 30, fontSize: 16, fontWeight: 800, color: AI.purple }}>→</span> : null}
+          </div>
+        ))}
+        {/* databalken */}
+        {bars.map(([k, label, c, n, r], i) => {
+          const on = hot === k;
+          return (
+            <button key={i} onMouseEnter={() => setHot(k)} onMouseLeave={() => setHot(null)} onFocus={() => setHot(k)} onBlur={() => setHot(null)}
+              aria-label={`${label}: voedt ${Array.from({ length: n }, (_, j) => nodes[c - 1 + j][1]).join(', ')}`}
+              style={{ position: 'absolute', top: top + (r - 1) * (rowH + 8), left: `calc(${(c - 1) * 20}% + 4px)`, width: `calc(${n * 20}% - 8px)`, height: rowH,
+                border: `1.5px solid ${on ? AI.teal : '#7FB8B3'}`, borderRadius: 8, background: on ? AI.teal : '#A9D3CF', color: on ? '#FFFFFF' : AI.deep,
+                fontFamily: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', transition: 'background .2s, color .2s' }}>
+              {label}
+            </button>
+          );
+        })}
+        {/* curated data-bron */}
+        <div style={{ position: 'absolute', left: '50%', top: busY - 22, transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, background: '#FFFFFF', padding: '0 10px' }}>
+          <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+            <ellipse cx="18" cy="9" rx="13" ry="5" fill={AI.deep} />
+            <path d="M5 9v24c0 2.8 5.8 5 13 5s13-2.2 13-5V9c0 2.8-5.8 5-13 5S5 11.8 5 9z" fill={AI.deep} />
+            <path d="M5 17c0 2.8 5.8 5 13 5s13-2.2 13-5M5 25c0 2.8 5.8 5 13 5s13-2.2 13-5" fill="none" stroke="#FFFFFF" strokeWidth="1.6" />
+            <path d="M31 20l9 3v8c0 5-4 8.5-9 10-5-1.5-9-5-9-10v-8z" fill={AI.teal} stroke="#FFFFFF" strokeWidth="1.6" />
+          </svg>
+          <strong style={{ fontSize: 13, color: AI.ink }}>Curated Data</strong>
+        </div>
+      </div>
+      <figcaption style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', fontSize: 12, color: '#5A6478' }}>
+        <span>Curated data voedt elke stap van de outcome-gedreven productontwikkelcyclus. Ga met de muis over een balk om te zien welke stappen hij voedt.</span>
+        <span>Naar AI-Native SAFe © Scaled Agile, Inc.</span>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -55,15 +119,7 @@ export default function CuratedData({ view }) {
 
       <Section id="cyclus" title="Data die productontwikkeling voedt">
         <Lead>De outcome-gedreven productontwikkelcyclus draait op data. In elke stap bepaalt de kwaliteit van die data of de cyclus optimaal werkt of juist hapert. Vijf soorten data spelen daarin een rol.</Lead>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', padding: '10px 14px', borderRadius: 12, background: AI.lilac }}>
-          <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: 1.2, textTransform: 'uppercase', color: AI.purple, marginRight: 6 }}>De cyclus</span>
-          {DATA_CYCLE_STAGES.map((s, i) => (
-            <span key={s} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <Pill solid color={AI.purple}>{s}</Pill>
-              <span aria-hidden="true" style={{ color: AI.purple, fontWeight: 800 }}>{i < DATA_CYCLE_STAGES.length - 1 ? '→' : '↺'}</span>
-            </span>
-          ))}
-        </div>
+        <DataFlow />
         {[['Richting: waarom, waar en wat', DATA_TYPES.slice(0, 3)], ['Terugkoppeling: werkt het en waarom', DATA_TYPES.slice(3)]].map(([label, group]) => (
         <div key={label} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: 1.2, textTransform: 'uppercase', color: '#5A6478' }}>{label}</span>
