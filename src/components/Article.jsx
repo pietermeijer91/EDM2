@@ -11,6 +11,8 @@ import CuratedData from './pages/CuratedData.jsx';
 import ProductVision from './pages/ProductVision.jsx';
 import Roadmap from './pages/Roadmap.jsx';
 import IntentSpecContext from './pages/IntentSpecContext.jsx';
+import AiTeams from './pages/AiTeams.jsx';
+import TeamCapabilities from './pages/TeamCapabilities.jsx';
 import ContinuousFlowTop from './pages/ContinuousFlowTop.jsx';
 import FeatureKanbanTop from './pages/FeatureKanbanTop.jsx';
 import ContinuousFlow from './pages/ContinuousFlow.jsx';
@@ -126,6 +128,8 @@ export default function Article({ view }) {
                     <ProductVision view={view} />
                     <Roadmap view={view} />
                     <IntentSpecContext view={view} />
+                    <AiTeams view={view} />
+                    <TeamCapabilities view={view} />
                     <Lace view={view} />
                     <RolePage view={view} />
                     {view.page.aiRole !== 'peopledev' ? <AiRoleExtra view={view} /> : null}
