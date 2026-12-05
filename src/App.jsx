@@ -73,7 +73,7 @@ export default class App extends Component {
     this._fit();
     try { window.addEventListener('resize', this._fit); } catch (e) {}
     // Lopende band in de Big Picture stopt na 15 seconden
-    this._bpStart = () => { try { clearTimeout(this._bpTimer); this._bpTimer = setTimeout(() => this.setState({ bpStopped: true }), 15000); } catch (e) {} };
+    this._bpStart = () => { try { clearTimeout(this._bpTimer); this._bpTimer = setTimeout(() => this.setState({ bpStopped: true }), 3000); } catch (e) {} };
     this._bpStart();
     this._startTour = () => { this.setState({ sel: null, tour: 0, tourPrev: 0, roleView: false, pfOpen: true, bpStopped: false }); this._bpStart(); };
     this._startRoles = () => { this.setState({ sel: null, roleView: true, tour: null, pfOpen: true }); };
@@ -115,8 +115,10 @@ export default class App extends Component {
     if (prevState && prevState.sel !== this.state.sel) {
       try { window.scrollTo(0, 0); } catch (e) {}
       if (prevState.cview === this.state.cview && this.state.cview !== 'current') this.setState({ cview: 'current' });
-      if (!this.state.sel) { this.setState({ bpStopped: false }); this._bpStart(); }
     }
+    // Animaties bewegen 3 seconden na elke pagina- of weergavewissel, daarna staan ze stil.
+    if (prevState && (prevState.sel !== this.state.sel || prevState.mode !== this.state.mode)) { if (this.state.bpStopped) this.setState({ bpStopped: false }); this._bpStart(); }
+    try { document.documentElement.classList.toggle('edm-still', !!this.state.bpStopped); } catch (e) {}
     if (prevState && (prevState.sel !== this.state.sel || prevState.mode !== this.state.mode)) {
       try { const want = this._hashFor(this.state); if ((window.location.hash || '') !== want) window.history.pushState(null, '', want || (window.location.pathname + window.location.search)); } catch (e) {}
     }

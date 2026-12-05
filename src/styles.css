@@ -81,3 +81,7 @@ a{color:#0072BC}a:hover{color:#1B2A5C}
 .ai-layer:hover,.ai-layer:focus-visible{filter:brightness(.92)}
 .va-seg{outline:none}
 .va-seg:focus-visible path{stroke:#1B2A5C;stroke-width:3}
+
+/* Na 3 seconden staat alles stil (zie App.jsx). De rondleiding en het LACE-paaseitje start je zelf; die blijven bewegen. */
+.edm-still *,.edm-still *::before,.edm-still *::after{animation-play-state:paused!important}
+.edm-still .tour-tok,.edm-still .lace-train,.edm-still .lace-card,.edm-still .lace-train *,.edm-still .lace-card *{animation-play-state:running!important}
