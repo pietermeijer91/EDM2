@@ -5,7 +5,7 @@ const Shield = ({ size = 18, color = AI.purple }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z" fill={color} /><path d="M9 12l2 2 4-4" fill="none" stroke="#FFF" strokeWidth="2" strokeLinecap="round" /></svg>
 );
 
-/** Pagina: Embedded Policies (laag 2 van de AI Innovation Pipeline). */
+/** Pagina: Embedded Policies (laag 2 van de AI Agent Pipeline). */
 export default function AiPolicies({ view }) {
   if (!view.page.isAIPOL) return null;
   return (

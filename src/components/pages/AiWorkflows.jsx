@@ -9,7 +9,7 @@ const Q_ICON = {
   Owned: 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6',
 };
 
-/** Pagina: AI-Empowered Workflows (laag 1 van de AI Innovation Pipeline). */
+/** Pagina: AI-Empowered Workflows (laag 1 van de AI Agent Pipeline). */
 export default function AiWorkflows({ view }) {
   if (!view.page.isAIWF) return null;
   const ex = W.example;

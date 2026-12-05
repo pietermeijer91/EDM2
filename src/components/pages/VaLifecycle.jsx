@@ -42,7 +42,7 @@ export default function VaLifecycle({ view, openForm }) {
   return (
     <>
       <Section id="levenscyclus" title="De AI Solution Lifecycle">
-        <Lead>De Value Architect begeleidt een AI-initiatief van eerste signaal tot gerealiseerde waarde, in vier fasen. Er groeit één document mee, en elke fase sluit aan op de AI Innovation Pipeline. Klik op een fase.</Lead>
+        <Lead>De Value Architect begeleidt een AI-initiatief van eerste signaal tot gerealiseerde waarde, in vier fasen. Er groeit één document mee, en elke fase sluit aan op de AI Agent Pipeline. Klik op een fase.</Lead>
         <div role="tablist" aria-label="Fasen" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 4 }}>
           {PHASES.map((p, i) => {
             const on = ph === i;

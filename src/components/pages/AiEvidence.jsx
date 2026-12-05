@@ -1,7 +1,7 @@
 import { EVIDENCE as E } from '../../content/aiPipeline.js';
 import { AI, Section, Lead, LayerNav } from '../ai/parts.jsx';
 
-/** Pagina: Insights and Evidence (laag 3 van de AI Innovation Pipeline). */
+/** Pagina: Insights and Evidence (laag 3 van de AI Agent Pipeline). */
 export default function AiEvidence({ view }) {
   if (!view.page.isAIEV) return null;
   const loop = ['Bewijs', 'Inzicht', 'Intentie en context', 'Volgende output'];

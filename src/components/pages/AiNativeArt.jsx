@@ -269,7 +269,7 @@ export default function AiNativeArt({ view }) {
               </h2>
               <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3E4A63" }}>
                 De{" "}
-                <strong>AI Innovation Pipeline (AIIP)</strong>
+                <strong>AI Agent Pipeline (AIAP)</strong>
                 {" "}geeft één samenhangend geheel van gedeelde platformen, gecureerde data en voorzieningen over de hele productlevenscyclus. Teams profiteren van verbeterde workflows zonder hetzelfde probleem steeds lokaal op te lossen.
               </p>
               <div style={{ padding: "22px", borderRadius: "16px", background: "#F4F6FA", display: "flex", flexDirection: "column", gap: "14px" }}>

@@ -695,7 +695,7 @@ export default function BigPicture({ view }) {
                 <button className="hit" style={{ left: "790px", top: "792px", width: "380px", height: "30px", padding: "0", borderRadius: "15px", background: view.barNavy, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", justifyContent: "center" }} onClick={view.open.pipeline}>
                   {view.t.pipeline}
                 </button>
-                {/* AI-Native EDSN: de vier lagen onder de AI Innovation Pipeline */}
+                {/* AI-Native EDSN: de vier lagen onder de AI Agent Pipeline */}
                 {view.ai ? (
                   <>
                     {(view.aiLayers || []).map((ly, i) => (

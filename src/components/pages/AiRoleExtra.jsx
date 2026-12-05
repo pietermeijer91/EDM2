@@ -45,7 +45,7 @@ export default function AiRoleExtra({ view }) {
         </div>
       </Section>
 
-      <Section id="ai-pipeline" title="In de AI Innovation Pipeline">
+      <Section id="ai-pipeline" title="In de AI Agent Pipeline">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8 }}>
           {STAGES.map((s) => {
             const st = d.stages[s.key];
@@ -64,7 +64,7 @@ export default function AiRoleExtra({ view }) {
             );
           })}
         </div>
-        <GoTo onClick={view.open.pipeline}>Naar de AI Innovation Pipeline</GoTo>
+        <GoTo onClick={view.open.pipeline}>Naar de AI Agent Pipeline</GoTo>
       </Section>
 
       <Section id="ai-va" title="Samen met de AI Value Architect">
