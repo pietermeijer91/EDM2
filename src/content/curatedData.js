@@ -28,7 +28,27 @@ export const DATA_TRAITS = [
 ];
 
 /** De vijf soorten data in de outcome-gedreven productontwikkelcyclus. */
-export const DATA_CYCLE_STAGES = ['Uitkomsten', 'Prioriteiten', 'Outputs', 'Metrics'];
+export const DATA_CYCLE_STAGES = ['Uitkomsten', 'Prioriteiten', 'Outputs', 'Metrics', 'Waarde'];
+
+/** Plaat: curated data voedt elke stap van de outcome-gedreven productontwikkelcyclus. */
+export const DATA_FLOW = {
+  nodes: [
+    ['ART-uitkomsten', 'Uitkomsten'],
+    ['PI-prioriteiten', 'Prioriteiten'],
+    ['Features, enablers, experimenten, prototypes', 'Outputs'],
+    ['ART-metrics', 'Metingen'],
+    ['Klant- en bedrijfswaarde', 'Waarde'],
+  ],
+  // [type, label, eerste kolom (1-5), aantal kolommen, rij]
+  bars: [
+    ['intent', 'Intentie', 1, 3, 1],
+    ['context', 'Context', 1, 3, 2],
+    ['perf', 'Prestaties', 2, 1, 3],
+    ['spec', 'Specificatie', 3, 1, 3],
+    ['perf', 'Prestaties', 4, 2, 3],
+    ['feedback', 'Feedback', 4, 1, 4],
+  ],
+};
 
 export const DATA_TYPES = [
   {
@@ -52,7 +72,7 @@ export const DATA_TYPES = [
   {
     key: 'perf', title: 'Productprestaties', q: 'Werkt het?',
     text: 'Bewijs van hoe het product zich in gebruik gedraagt, gemeten op bedrijfsresultaat, gebruik, klanttevredenheid en technische prestaties. Het onderbouwt economisch prioriteren, toetst hypotheses en laat key results live volgen.',
-    feeds: ['Metrics', 'Prioriteiten'],
+    feeds: ['Prioriteiten', 'Metrics', 'Waarde'],
     edsn: 'DORA- en flowmetrics, beschikbaarheid en doorlooptijden in de keten.',
   },
   {
