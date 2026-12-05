@@ -843,7 +843,7 @@ export default function BigPicture({ view }) {
                   {(view.footer || []).map((f, i) => (
                     <Fragment key={i}>
                       <button style={{ background: "none", border: "0", cursor: "pointer", color: "#FFFFFF", fontFamily: "inherit", fontSize: "15px", fontWeight: "600", lineHeight: "1.25", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", textAlign: "left", borderRadius: "8px" }} onClick={f.pick}>
-                        <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "34px", height: "34px", borderRadius: "50%", background: f.dot, flexShrink: "0" }}>{f.icon ? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d={f.icon} fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg> : null}</span>
+                        <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "46px", height: "46px", borderRadius: "50%", background: f.dot, flexShrink: "0" }}>{f.icon ? <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d={f.icon} fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg> : null}</span>
                         {" "}{f.label}
                       </button>
                     </Fragment>
