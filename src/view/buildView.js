@@ -448,7 +448,7 @@ export function buildView(self) {
         ['De outcome tree', 'Een outcome tree, opgebouwd met OKR’s (Objectives and Key Results), verbindt de strategie van het portfolio met het dagelijkse werk van teams. Zo ziet iedereen hoe het eigen werk bijdraagt aan het grotere doel, en blijft de samenhang zichtbaar als prioriteiten verschuiven.'],
         ['Moonshots en roofshots', 'Niet elke uitkomst heeft hetzelfde ambitieniveau. Roofshots zijn uitdagende maar haalbare doelen waar we op rekenen. Moonshots zijn bewust zeer ambitieus: ook gedeeltelijk succes levert dan veel op. Door uitkomsten zo te typeren balanceren teams tussen voorspelbaarheid en innovatie.']],
         cmp: [['Focus', 'Vooraf bepaalde features opleveren', 'Resultaat voor klant of organisatie'], ['Meten', 'Flow-metrics en releasedatums', 'Impact, behoud, klantwaarde en rendement'], ['Roadmap', 'Lijst van features met datums', 'Uitkomsten die we willen bereiken'], ['Wanneer klaar?', 'Als de feature is opgeleverd', 'Als de beoogde uitkomst is bereikt']],
-        k: ['Stuur op uitkomst, niet op output', 'Toets met snelle feedbackloops', 'Een outcome tree verbindt strategie en teamwerk', 'Balanceer roofshots en moonshots'],
+        k: ['AI-Native SAFe stuurt op gevalideerde klant- en bedrijfsuitkomsten om concurrerend te blijven met AI.', 'De outcome-gedreven cyclus gebruikt feedbackloops om de strategie bij te stellen en waardevolle resultaten voorrang te geven.', 'Een outcome tree met OKR’s verbindt het werk van teams direct met de strategische doelen.', 'Teams balanceren risico en innovatie met vier categorieën en roofshot- of moonshot-objectives.'],
         e: 'Voor EDSN betekent dit: niet tellen hoeveel wijzigingen we in de keten doorvoeren, maar meten wat ze opleveren voor marktpartijen, netbeheerders en het energiesysteem.',
         r: ['outcomes', 'artoutcomes', 'sense'] };
     }
@@ -1098,7 +1098,7 @@ export function buildView(self) {
     };
     const cur = self.state.sel && C[self.state.sel] ? self.state.sel : null;
     const emptyRole = { abbr: '', full: '', fullBr: '', color: '#1B2A5C', tint: '#EEF2F7', theme: '', kern: '', intro: '', wheel: [], doelen: [], ai: [], resp: [], meet: [], afst: '', top: { h: '', t: '' }, left: { h: '', t: '' }, right: { h: '', t: '' }, bottom: { h: '', t: '' }, mandaat: '', kpi: [], relatie: [], ontw: [], strat: '' };
-    let page = { title: '', group: '', summary: '', sections: [], keys: [], related: [], edsn: '', hasEdsn: false, minutes: 3, prev: { title: '', pick: null }, next: { title: '', pick: null }, badgeBg: '#EEF2F7', badgeFg: '#1B2A5C', toc: [], isRole: false, isT4K: false, role: emptyRole, t4k: [], updated: '4 november 2026', cmp: [], hasCmp: false, isSP: false, isVPT: false, isEE: false, isPD: false, isPR: false, isBV: false, isAIART: false, isLACE: false, isCFLOW: false, isAIPIPE: false, isAIWF: false, isAIPOL: false, isAIEV: false, isAIPLAT: false, isVA: false, isAIGOV: false, isDATA: false, isVISION: false, isRM: false, isISC: false, isAITEAMS: false, isTEAMCAP: false, aiRole: '' };
+    let page = { title: '', group: '', summary: '', sections: [], keys: [], related: [], edsn: '', hasEdsn: false, minutes: 3, prev: { title: '', pick: null }, next: { title: '', pick: null }, badgeBg: '#EEF2F7', badgeFg: '#1B2A5C', toc: [], isRole: false, isT4K: false, role: emptyRole, t4k: [], updated: '4 november 2026', cmp: [], hasCmp: false, isSP: false, isVPT: false, isEE: false, isPD: false, isPR: false, isBV: false, isAIART: false, isLACE: false, isCFLOW: false, isAIPIPE: false, isAIWF: false, isAIPOL: false, isAIEV: false, isAIPLAT: false, isVA: false, isAIGOV: false, isDATA: false, isVISION: false, isRM: false, isISC: false, isAITEAMS: false, isTEAMCAP: false, isOD: false, aiRole: '' };
     if (cur) {
       const c = C[cur];
       const idx = order.indexOf(cur);
@@ -1199,6 +1199,7 @@ export function buildView(self) {
       if (cur === 'sp') { page.isSP = true; page.toc.push({ id: 'animatie', h: 'Het proces in beweging' }, { id: 'visual', h: 'Zo werkt normaliseren' }, { id: 'uitgangspunten', h: 'Uitgangspunten' }, { id: 'alternatieven', h: 'Alternatieven' }); page.minutes = 4; page.updated = 'werkvoorstel story points'; }
       if (page.hasCmp) page.toc.push({ id: 'vergelijking', h: 'Output versus outcome' });
       if (page.hasEdsn) page.toc.push({ id: 'bij-edsn', h: 'Bij EDSN' });
+      if (ai && cur === 'f2') { page.isOD = true; page.minutes = 14; page.updated = '5 december 2026'; page.toc = page.toc.concat([['verdieping', 'Verdieping'], ['od-cyclus', '· De cyclus'], ['od-tree', '· De outcome tree'], ['od-okr', '· Uitkomsten als OKR’s'], ['od-categorieen', '· Vier categorieën'], ['od-ambitie', '· Roofshot of moonshot'], ['od-key-results', '· Goede key results'], ['od-perspectieven', '· Drie perspectieven'], ['od-voorbeeld', '· Voorbeeld outcome tree'], ['od-afstemming', '· Strategische afstemming']].map(([id, h]) => ({ id, h }))); }
     }
 
     const on = 'display:flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:30px;border:0;cursor:pointer;font-family:inherit;font-size:18px;font-weight:600;background:' + bar(navy) + ';color:#FFFFFF';

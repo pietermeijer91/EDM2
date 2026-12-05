@@ -13,6 +13,7 @@ import Roadmap from './pages/Roadmap.jsx';
 import IntentSpecContext from './pages/IntentSpecContext.jsx';
 import AiTeams from './pages/AiTeams.jsx';
 import TeamCapabilities from './pages/TeamCapabilities.jsx';
+import OutcomeDriven from './pages/OutcomeDriven.jsx';
 import ContinuousFlowTop from './pages/ContinuousFlowTop.jsx';
 import FeatureKanbanTop from './pages/FeatureKanbanTop.jsx';
 import ContinuousFlow from './pages/ContinuousFlow.jsx';
@@ -169,6 +170,7 @@ export default function Article({ view }) {
                         </section>
                       </>
                     ) : null}
+                    <OutcomeDriven view={view} />
                   </div>
                   <div style={{ flex: "1 1 280px", maxWidth: "380px", display: "flex", flexDirection: "column", gap: "20px" }}>
                     <nav style={{ padding: "22px 24px", border: "1px solid #D5DBE5", borderRadius: "14px", display: "flex", flexDirection: "column", gap: "10px" }} aria-label="In dit artikel">
