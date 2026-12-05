@@ -121,7 +121,24 @@ export function buildView(self) {
       : [['f1', 'Lean-Agile Mindset', 'De basis: Lean-Agile denken, waarden en principes.'], ['f2', 'Customer Centricity', 'De klant centraal in elk besluit.'], ['f3', 'SPCs', 'SAFe Practice Consultants die de transformatie leiden.'], ['f4', 'Implementation Roadmap', 'De stappen om SAFe in te voeren.'], ['f5', 'LACE', 'Het Lean-Agile Center of Excellence: het team dat de transformatie aanjaagt, de werkwijze bewaakt en teams coacht.'], ['f6', 'Measure and Grow', 'Voortgang meten en gericht verbeteren.']];
     const dots = [cyan, orange, blue, green, cyan, orange];
     footerDef.forEach(([k, label, text]) => { I[k] = [label, text, null]; });
-    const footer = footerDef.map(([k, label], i) => ({ label, dot: dots[i], pick: () => self.setState({ sel: k }) }));
+    // Iconen in de fundamentbalk (in plaats van stippen).
+    const FICO = {
+      heart: 'M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z',
+      target: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 11.2a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6z',
+      user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+      cap: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',
+      map: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',
+      shield: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4',
+      group: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M15.5 5.2a3 3 0 0 1 0 5.6M17 14.5a6 6 0 0 1 4 5.5',
+      chart: 'M3 20h18M6 20v-7M11 20V5M16 20v-10M21 8l-4-4-4 4',
+    };
+    const fIcon = { f1: 'heart', f2: ai ? 'target' : 'user', f3: 'cap', f4: 'map', f5: 'group', f6: 'chart', governance: 'shield' };
+    // In AI-Native EDSN: geen SPCs/ASPCs en Implementation Roadmap; AI Governance en Ethiek staat in de fundamentbalk.
+    const footerItems = ai
+      ? [['f1', footerDef[0][1], cyan], ['f2', footerDef[1][1], orange], ['governance', 'AI Governance en Ethiek', '#00807E'], ['f5', footerDef[4][1], cyan], ['f6', footerDef[5][1], orange]]
+      : footerDef.map(([k, label], i) => [k, label, dots[i]]);
+    const footer = footerItems.map(([k, label, dot]) => ({ label, dot, icon: FICO[fIcon[k]], pick: () => self.setState({ sel: k }) }));
+    const AI_HIDDEN = ai ? ['f3', 'f4', 'itf'] : [];
 
     const open = {};
     Object.keys(I).forEach((k) => { open[k] = () => self.setState({ sel: k }); });
@@ -854,6 +871,7 @@ export function buildView(self) {
     ['ee', 'ade', 'itf'].forEach((k) => order.splice(order.indexOf(k), 1));
     order.splice(order.indexOf(ai ? 'cflow' : 'vpt') + 1, 0, 'ade', 'ee', 'itf');
     order.splice(order.indexOf('teams') + 1, 0, 'sp');
+    AI_HIDDEN.forEach((k) => { const i = order.indexOf(k); if (i >= 0) order.splice(i, 1); });
     self._order = order;
     self._keys = Object.keys(C);
     // ---- Vraagbalk: snel antwoord uit de inhoud van het Delivery Model ----
@@ -1108,7 +1126,7 @@ export function buildView(self) {
         title: I[cur][0], group: c.g, summary: I[cur][1],
         sections: c.x.map((s, i) => ({ id: 'sectie-' + (i + 1), h: s[0], p: s[1] })),
         keys: c.k.map((text) => ({ text })),
-        related: c.r.filter((k) => I[k]).map(nav),
+        related: c.r.filter((k) => I[k] && !AI_HIDDEN.includes(k)).map(nav),
         edsn: c.e, hasEdsn: !!c.e,
         minutes: Math.max(2, Math.round(words / 180)),
         prev: nav(order[(idx - 1 + order.length) % order.length]),

@@ -505,7 +505,8 @@ export default function BigPicture({ view }) {
                     <path d="M0 2 L48 20 L97 5 L145 18 L194 1 L242 21 L290 7 L339 16 L387 3 L436 19 L484 6 L532 20 L581 2 L629 17 L678 8 L726 21 L774 4 L823 18 L871 1 L920 20 L968 6" fill="none" stroke="#C8102E" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
                   </svg>
                 </button>
-                {/* IT Foundation (ITF): sokkel onder de ART */}
+                {/* IT Foundation (ITF): sokkel onder de ART · alleen in Basis EDSN */}
+                {!view.ai ? (
                 <button className="low" style={{ position: "absolute", left: "300px", top: "1036px", width: "1240px", height: "104px", padding: "0", border: "0", background: "none", cursor: "pointer", fontFamily: "inherit" }} onClick={view.open.itf} aria-label="IT Foundation (ITF)">
                   <span style={{ position: "absolute", inset: "0", background: `color-mix(in srgb, ${view.navy ?? ''} 55%, #FFFFFF)`, clipPath: "polygon(0 0, 100% 0, 100% 18px, 18px 18px)" }} />
                   {" "}
@@ -532,6 +533,7 @@ export default function BigPicture({ view }) {
                     ))}
                   </span>
                 </button>
+                ) : null}
                 {/* Teams (achter op de vloer) */}
                 <button className="hit" style={{ left: "520px", top: "566px", width: "150px" }} onClick={view.open.teams}>
                   <span style={{ fontSize: "15px", fontWeight: "600" }}>{view.t.teams}</span>
@@ -706,19 +708,6 @@ export default function BigPicture({ view }) {
                         </button>
                       </Fragment>
                     ))}
-                    {/* AI Governance en Ethiek als knop onderin */}
-                    <button className="hit low" onClick={view.open.governance} style={{ left: "60px", top: "918px", width: "222px", height: "104px", padding: "12px 14px", boxSizing: "border-box", flexDirection: "row", alignItems: "center", justifyContent: "flex-start", gap: "12px", textAlign: "left", background: "#FFFFFF", border: "2px solid #00807E", borderRadius: "14px" }}>
-                      <span style={{ flexShrink: "0", display: "flex", alignItems: "center", justifyContent: "center", width: "52px", height: "52px", borderRadius: "14px", background: "#00807E" }}>
-                        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" fill="none" stroke="#FFFFFF" strokeWidth="1.8" strokeLinejoin="round" />
-                          <path d="M8 11h8M12 8v8M9.5 14.5l-1.5 2M14.5 14.5l1.5 2" fill="none" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" />
-                        </svg>
-                      </span>
-                      <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                        <span style={{ fontSize: "15px", fontWeight: "700", lineHeight: "1.2" }}>AI Governance en Ethiek</span>
-                        <span style={{ fontSize: "11px", fontWeight: "500", color: "#5A6478", lineHeight: "1.3" }}>kosten · verantwoord · agents · risico</span>
-                      </span>
-                    </button>
                     {/* Engineering Enablement als knop onderin */}
                     <button className="hit low" onClick={view.open.ee} style={{ left: "60px", top: "1036px", width: "222px", height: "104px", padding: "12px 14px", boxSizing: "border-box", flexDirection: "row", alignItems: "center", justifyContent: "flex-start", gap: "12px", textAlign: "left", background: "#FFFFFF", border: `2px solid ${view.blue ?? ''}`, borderRadius: "14px" }}>
                       <span style={{ flexShrink: "0", display: "flex", alignItems: "center", justifyContent: "center", width: "52px", height: "52px", borderRadius: "14px", background: view.blue }}>
@@ -850,11 +839,11 @@ export default function BigPicture({ view }) {
                   </span>
                 </button>
                 {/* Footer */}
-                <div className="low" style={{ position: "absolute", left: "60px", top: "1160px", width: "1480px", height: "76px", background: view.barNavy, borderRadius: "0 0 10px 10px", display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: "8px", padding: "0 16px", boxSizing: "border-box" }}>
+                <div className="low" style={{ position: "absolute", left: "60px", top: "1160px", width: "1480px", height: "76px", background: view.barNavy, borderRadius: "0 0 10px 10px", display: "grid", gridTemplateColumns: `repeat(${(view.footer || []).length || 6}, minmax(0, 1fr))`, gap: "8px", padding: "0 16px", boxSizing: "border-box" }}>
                   {(view.footer || []).map((f, i) => (
                     <Fragment key={i}>
                       <button style={{ background: "none", border: "0", cursor: "pointer", color: "#FFFFFF", fontFamily: "inherit", fontSize: "15px", fontWeight: "600", lineHeight: "1.25", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", textAlign: "left", borderRadius: "8px" }} onClick={f.pick}>
-                        <span style={{ display: "flex", width: "32px", height: "32px", borderRadius: "50%", background: f.dot, flexShrink: "0" }} />
+                        <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "34px", height: "34px", borderRadius: "50%", background: f.dot, flexShrink: "0" }}>{f.icon ? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d={f.icon} fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg> : null}</span>
                         {" "}{f.label}
                       </button>
                     </Fragment>
