@@ -1608,7 +1608,7 @@ Exploratie zoekt naar waarde, integratie bouwt en test, deployment brengt naar p
 
 Automatisering en kleine stappen maken het mogelijk om vaak en met weinig risico te leveren.
 
-### AI-Native EDSN (AI Innovation Pipeline)
+### AI-Native EDSN (AI Agent Pipeline)
 
 #### SAMENVATTING
 
@@ -1616,7 +1616,7 @@ Een snelle cyclus van Discover → Specify → Build → Validate → Release, w
 
 #### Wat is het?
 
-De AI Innovation Pipeline is een snelle cyclus van Discover, Specify, Build, Validate en Release, waarin mensen en AI elke stap samen doorlopen.
+De AI Agent Pipeline is een snelle cyclus van Discover, Specify, Build, Validate en Release, waarin mensen en AI elke stap samen doorlopen.
 
 #### De stappen
 

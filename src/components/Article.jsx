@@ -7,6 +7,7 @@ import AiWorkflows from './pages/AiWorkflows.jsx';
 import AiPolicies from './pages/AiPolicies.jsx';
 import AiEvidence from './pages/AiEvidence.jsx';
 import AiPlatforms from './pages/AiPlatforms.jsx';
+import CuratedData from './pages/CuratedData.jsx';
 import ContinuousFlowTop from './pages/ContinuousFlowTop.jsx';
 import FeatureKanbanTop from './pages/FeatureKanbanTop.jsx';
 import ContinuousFlow from './pages/ContinuousFlow.jsx';
@@ -118,6 +119,7 @@ export default function Article({ view }) {
                     <AiPolicies view={view} />
                     <AiEvidence view={view} />
                     <AiPlatforms view={view} />
+                    <CuratedData view={view} />
                     <Lace view={view} />
                     <RolePage view={view} />
                     {view.page.aiRole !== 'peopledev' ? <AiRoleExtra view={view} /> : null}

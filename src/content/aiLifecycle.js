@@ -3,7 +3,7 @@
  * Gebaseerd op de training AI-Native Value Architect (Scaled Agile, Inc.), in eigen woorden vertaald naar EDSN.
  */
 
-/** Vier fasen. `form` verwijst naar het werkformulier, `pipe` naar de pagina in de AI Innovation Pipeline. */
+/** Vier fasen. `form` verwijst naar het werkformulier, `pipe` naar de pagina in de AI Agent Pipeline. */
 export const PHASES = [
   {
     key: 'sense', title: 'Sense', nl: 'Signalen opvangen',

@@ -40,7 +40,7 @@ function ControlPlane({ play }) {
   );
 }
 
-/** Pagina: Shared Platforms (laag 4 van de AI Innovation Pipeline). */
+/** Pagina: Shared Platforms (laag 4 van de AI Agent Pipeline). */
 export default function AiPlatforms({ view }) {
   if (!view.page.isAIPLAT) return null;
   return (

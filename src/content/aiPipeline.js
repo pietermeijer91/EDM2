@@ -1,5 +1,5 @@
 /**
- * Teksten voor de AI Innovation Pipeline (AI-Native EDSN).
+ * Teksten voor de AI Agent Pipeline (AI-Native EDSN).
  * Gebaseerd op AI-Native SAFe (Scaled Agile, Inc.), vertaald en toegepast op de EDSN-context.
  * Pas de teksten hier aan; de opmaak staat in components/pages/Ai*.jsx.
  */

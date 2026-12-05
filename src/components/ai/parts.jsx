@@ -1,4 +1,4 @@
-/** Gedeelde bouwstenen voor de pagina's van de AI Innovation Pipeline (AI-Native EDSN). */
+/** Gedeelde bouwstenen voor de pagina's van de AI Agent Pipeline (AI-Native EDSN). */
 
 export const AI = {
   purple: '#6E44B8',
@@ -82,7 +82,7 @@ export function LayerNav({ view, current }) {
   const items = [['aiwf', 'AI-Empowered Workflows'], ['aipol', 'Embedded Policies'], ['aiev', 'Insights and Evidence'], ['aiplat', 'Shared Platforms']];
   return (
     <section style={{ padding: 18, borderRadius: 16, background: AI.lilac, display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: 1.5, textTransform: 'uppercase', color: AI.purple }}>De vier lagen van de AI Innovation Pipeline</span>
+      <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: 1.5, textTransform: 'uppercase', color: AI.purple }}>De vier lagen van de AI Agent Pipeline</span>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         {items.map(([k, label], i) => (
           <button key={k} onClick={view.open[k]} aria-current={k === current ? 'page' : undefined}
@@ -92,7 +92,7 @@ export function LayerNav({ view, current }) {
           </button>
         ))}
       </div>
-      <GoTo onClick={view.open.pipeline}>Terug naar de AI Innovation Pipeline</GoTo>
+      <GoTo onClick={view.open.pipeline}>Terug naar de AI Agent Pipeline</GoTo>
     </section>
   );
 }

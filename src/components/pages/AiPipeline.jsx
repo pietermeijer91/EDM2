@@ -35,7 +35,7 @@ function Board({ play }) {
   );
 }
 
-/** Uitlegpagina van de AI Innovation Pipeline (AI-Native EDSN). */
+/** Uitlegpagina van de AI Agent Pipeline (AI-Native EDSN). */
 export default function AiPipeline({ view }) {
   if (!view.page.isAIPIPE) return null;
   return (

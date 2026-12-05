@@ -21,7 +21,7 @@ function Arrow({ dir = 'right', label }) {
   );
 }
 
-/** Hoofdplaat van de AI Innovation Pipeline (AI-Native EDSN). */
+/** Hoofdplaat van de AI Agent Pipeline (AI-Native EDSN). */
 export default function AiPipelineTop({ view }) {
   if (!view.page.isAIPIPE) return null;
   return (
@@ -72,7 +72,7 @@ export default function AiPipelineTop({ view }) {
                 ) : null,
               ])}
             </div>
-            <span style={{ position: 'absolute', left: '50%', bottom: -16, transform: 'translateX(-50%)', padding: '7px 28px', borderRadius: 18, background: '#5B3F9E', color: '#FFFFFF', fontSize: 15, fontWeight: 800, whiteSpace: 'nowrap' }}>AI Innovation Pipeline</span>
+            <span style={{ position: 'absolute', left: '50%', bottom: -16, transform: 'translateX(-50%)', padding: '7px 28px', borderRadius: 18, background: '#5B3F9E', color: '#FFFFFF', fontSize: 15, fontWeight: 800, whiteSpace: 'nowrap' }}>AI Agent Pipeline</span>
           </div>
 
           {/* Vier lagen */}
