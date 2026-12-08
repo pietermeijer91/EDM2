@@ -1231,6 +1231,7 @@ export function buildView(self) {
     const off = 'display:flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:30px;border:0;cursor:pointer;font-family:inherit;font-size:18px;font-weight:500;background:transparent;color:#1B2A5C';
 
     return {
+      pageOrder: order,
       navy, blue, cyan, orange, green, brand, onOrange, onGreen, accSoft, accTint, barNavy: bar(navy), barBlue: bar(blue), t4kCol, play, bpPlay, chips, sp, vpt, itf, eeChips, ee, pr, bv, aiart, t4kh, cv, ask, artie, tour, tourOv, rv, lace, cflow,
       openArtie: () => self.setState({ artie: true, artieQ: '' }),
       // Portfolio-niveau: in Basis EDSN uitklapbaar, in AI-Native EDSN niet aanwezig

@@ -1,5 +1,5 @@
 # Bouwt de site opnieuw zodra iemand iets in src/ wijzigt,
-# en zet de nieuwe index.html terug in de repo (GitHub Pages publiceert die).
+# en zet de nieuwe index.html en kennisbank.md (voor ARTie) terug in de repo (GitHub Pages publiceert ze).
 name: Build Delivery Model
 
 on:
@@ -21,14 +21,15 @@ jobs:
           node-version: 20
       - run: npm install --no-audit --no-fund
       - run: npm run build
-      - name: Commit index.html
+      - run: npm run kennisbank
+      - name: Commit index.html en kennisbank.md
         run: |
-          if git diff --quiet -- index.html; then
-            echo "Geen wijzigingen in index.html"
+          if git diff --quiet -- index.html kennisbank.md; then
+            echo "Geen wijzigingen in index.html of kennisbank.md"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-            git add index.html
-            git commit -m "Build: index.html bijgewerkt"
+            git add index.html kennisbank.md
+            git commit -m "Build: index.html en kennisbank.md bijgewerkt"
             git push
           fi
