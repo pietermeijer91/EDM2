@@ -6,7 +6,8 @@
   "description": "EDSN Delivery Model: de Big Picture van onze werkwijze, gebouwd in React.",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "dev": "node scripts/build.mjs --watch"
+    "dev": "node scripts/build.mjs --watch",
+    "kennisbank": "node scripts/kennisbank.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
