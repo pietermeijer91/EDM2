@@ -5,6 +5,7 @@ import BigPicture from './BigPicture.jsx';
 import Article from './Article.jsx';
 import LaceEasterEgg from './LaceEasterEgg.jsx';
 import FeatureTour from './FeatureTour.jsx';
+import AiWelcome from './AiWelcome.jsx';
 import ArtiePanel from './ArtiePanel.jsx';
 
 /** De hele pagina: kop, startpagina, Big Picture, artikelen en overlays. */
@@ -26,6 +27,7 @@ export default function Site({ view }) {
         <LaceEasterEgg view={view} />
         {/* ===== Concept WP-002: Volg een Feature ===== */}
         <FeatureTour view={view} />
+        <AiWelcome view={view} />
         {/* ===== ARTie-paneel (Copilot Studio) ===== */}
         <ArtiePanel view={view} />
       </div>

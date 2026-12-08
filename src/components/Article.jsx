@@ -14,6 +14,7 @@ import IntentSpecContext from './pages/IntentSpecContext.jsx';
 import AiTeams from './pages/AiTeams.jsx';
 import TeamCapabilities from './pages/TeamCapabilities.jsx';
 import OutcomeDriven from './pages/OutcomeDriven.jsx';
+import AiIntro from './pages/AiIntro.jsx';
 import ContinuousFlowTop from './pages/ContinuousFlowTop.jsx';
 import FeatureKanbanTop from './pages/FeatureKanbanTop.jsx';
 import ContinuousFlow from './pages/ContinuousFlow.jsx';
@@ -128,6 +129,7 @@ export default function Article({ view }) {
                     <CuratedData view={view} />
                     <ProductVision view={view} />
                     <Roadmap view={view} />
+                    <AiIntro view={view} />
                     <IntentSpecContext view={view} />
                     <AiTeams view={view} />
                     <TeamCapabilities view={view} />

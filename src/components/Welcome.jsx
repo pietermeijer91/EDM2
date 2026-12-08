@@ -31,6 +31,13 @@ export default function Welcome({ view }) {
               <p style={{ margin: "0", fontSize: "15px", fontWeight: "600", color: "#0062A3" }}>
                 Of klik op een onderdeel in de Big Picture voor uitleg, rollen en verantwoordelijkheden.
               </p>
+              {view.ai ? (
+                <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+                  <span style={{ fontSize: "15px", fontWeight: "700", color: "#2A1650" }}>Nieuw in AI-Native EDSN?</span>
+                  <button onClick={view.open.aiintro} style={{ minHeight: "38px", padding: "0 16px", border: "0", borderRadius: "19px", background: "#6E44B8", color: "#FFFFFF", cursor: "pointer", fontFamily: "inherit", fontSize: "14px", fontWeight: "700" }}>Lees de introductie</button>
+                  <button onClick={view.startTour} style={{ minHeight: "38px", padding: "0 16px", border: "1.5px solid #6E44B8", borderRadius: "19px", background: "#FFFFFF", color: "#6E44B8", cursor: "pointer", fontFamily: "inherit", fontSize: "14px", fontWeight: "700" }}>▶ Start rondleiding</button>
+                </div>
+              ) : null}
             </div>
           </section>
         </>
