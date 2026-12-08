@@ -19,7 +19,7 @@ export default function BigPicture({ view }) {
                       <rect x="1" y="3" width="14" height="10" rx="2" fill={view.onOrange} />
                       <path d="M4 6h8M4 9h5" stroke={view.orange} strokeWidth="1.6" />
                     </svg>
-                    Feature F-101
+                    {view.ai ? "Rondleiding" : "Feature F-101"}
                   </span>
                 </>
               ) : null}

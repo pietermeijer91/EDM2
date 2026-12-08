@@ -8,14 +8,14 @@ export default function FeatureTour({ view }) {
       {view.tour.on ? (
         <>
           <div aria-hidden="true" style={{ height: "380px" }} />
-          <aside role="dialog" aria-label="Volg een Feature" style={{ position: "fixed", left: "50%", bottom: "18px", transform: "translateX(-50%)", zIndex: "800", width: "min(700px, calc(100vw - 32px))", boxSizing: "border-box", padding: "18px 22px 18px", borderRadius: "18px", border: `2px solid ${view.orange ?? ''}`, background: "#FFFFFF", boxShadow: "0 18px 50px rgba(14, 26, 63, 0.35)", display: "flex", flexDirection: "column", gap: "10px", fontFamily: "Poppins, 'Segoe UI', sans-serif" }}>
+          <aside role="dialog" aria-label={view.ai ? "Rondleiding AI-Native EDSN" : "Volg een Feature"} style={{ position: "fixed", left: "50%", bottom: "18px", transform: "translateX(-50%)", zIndex: "800", width: "min(700px, calc(100vw - 32px))", boxSizing: "border-box", padding: "18px 22px 18px", borderRadius: "18px", border: `2px solid ${view.orange ?? ''}`, background: "#FFFFFF", boxShadow: "0 18px 50px rgba(14, 26, 63, 0.35)", display: "flex", flexDirection: "column", gap: "10px", fontFamily: "Poppins, 'Segoe UI', sans-serif" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
               <span style={{ padding: "3px 9px", borderRadius: "8px", background: view.orange, color: view.onOrange, fontSize: "11px", fontWeight: "800", letterSpacing: "1px" }}>
-                CONCEPT WP-002
+                {view.ai ? "AI-NATIVE" : "CONCEPT WP-002"}
               </span>
               {" "}
               <span style={{ fontSize: "13px", fontWeight: "700", color: "#5A6478" }}>
-                {"Volg een Feature · stap "}{view.tour.n}{" van "}{view.tour.total}
+                {view.ai ? "Rondleiding · stap " : "Volg een Feature · stap "}{view.tour.n}{" van "}{view.tour.total}
               </span>
               {" "}
               <button aria-label="Stop de tour" style={{ marginLeft: "auto", width: "36px", height: "36px", display: "flex", alignItems: "center", justifyContent: "center", border: "0", borderRadius: "50%", background: "#EEF2F7", cursor: "pointer" }} onClick={view.tour.stop}>

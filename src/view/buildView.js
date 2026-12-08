@@ -1,3 +1,4 @@
+import { AI_TOUR } from '../content/aiIntro.js';
 import { STAGES, WORKFLOWS } from '../content/aiPipeline.js';
 import { AI_ROLES, AI_ROLE_TOC } from '../content/aiRoles.js';
 
@@ -116,6 +117,7 @@ export function buildView(self) {
       customer: ['Customer', 'Degene voor wie alle waarde wordt gecreëerd.', 'Marktpartijen, netbeheerders en uiteindelijk de energieconsument.']
     };
 
+    I.aiintro = ['Introductie AI-Native EDSN', 'AI verandert hoe we bouwen. AI-Native EDSN bouwt voort op Basis EDSN en laat zien hoe we met AI sneller, slimmer en verantwoord waarde leveren: van output naar uitkomst, met AI-Native teams, de AI Agent Pipeline, heldere intentie, curated data en goede governance.', null];
     const footerDef = ai
       ? [['f1', 'Mindset, Values, and Principles', 'De Lean-Agile mindset, waarden en principes, aangevuld voor werken met AI.'], ['f2', 'Outcome-Driven Development', 'Ontwikkelen gestuurd door meetbare uitkomsten in plaats van output.'], ['f3', 'SPCs and ASPCs', 'SAFe Practice Consultants en AI-SPC’s die de transformatie leiden.'], ['f4', 'Implementation Roadmap', 'De stappen om AI-Native EDSN in te voeren.'], ['f5', 'LACE', 'Het Lean-Agile Center of Excellence: het team dat de transformatie aanjaagt, de werkwijze bewaakt en teams coacht.'], ['f6', 'Measure and Grow', 'Voortgang meten en gericht verbeteren.']]
       : [['f1', 'Lean-Agile Mindset', 'De basis: Lean-Agile denken, waarden en principes.'], ['f2', 'Customer Centricity', 'De klant centraal in elk besluit.'], ['f3', 'SPCs', 'SAFe Practice Consultants die de transformatie leiden.'], ['f4', 'Implementation Roadmap', 'De stappen om SAFe in te voeren.'], ['f5', 'LACE', 'Het Lean-Agile Center of Excellence: het team dat de transformatie aanjaagt, de werkwijze bewaakt en teams coacht.'], ['f6', 'Measure and Grow', 'Voortgang meten en gericht verbeteren.']];
@@ -138,7 +140,7 @@ export function buildView(self) {
       ? [['f1', footerDef[0][1], cyan], ['f2', footerDef[1][1], orange], ['governance', 'AI Governance en Ethiek', '#00807E'], ['f5', footerDef[4][1], cyan], ['f6', footerDef[5][1], orange]]
       : footerDef.map(([k, label], i) => [k, label, dots[i]]);
     const footer = footerItems.map(([k, label, dot]) => ({ label, dot, icon: FICO[fIcon[k]], pick: () => self.setState({ sel: k }) }));
-    const AI_HIDDEN = ai ? ['f3', 'f4', 'itf'] : [];
+    const AI_HIDDEN = ai ? ['f3', 'f4', 'itf'] : ['aiintro'];
 
     const open = {};
     Object.keys(I).forEach((k) => { open[k] = () => self.setState({ sel: k }); });
@@ -539,6 +541,7 @@ export function buildView(self) {
     I.aiev = ['Insights and Evidence', 'Het audittrail van alles wat mensen en agents doen in de pipeline, en de inzichten die we daaruit halen over het product én over hoe we het bouwen. Bewijs maakt vertrouwen, en vertrouwen maakt verantwoord risico nemen mogelijk.', null];
     C.aiev = { g: 'AI Agent Pipeline', x: [], k: ['Elk werk is controleerbaar', 'Bewijs bouwt vertrouwen', 'Snel de oorzaak vinden en bijsturen', 'Inzichten voeden de volgende output'], e: '', r: ['pipeline', 'aiwf', 'aiplat', 'sense'] };
     I.aiplat = ['Shared Platforms', 'Het control plane van de AI Agent Pipeline: de gedeelde technische basis die workflows, kaders, inzichten en bewijs verbindt, en die werk met de context erbij van workflow naar workflow brengt.', null];
+    C.aiintro = { g: 'AI-Native EDSN', x: [], k: ['AI-Native EDSN bouwt voort op Basis EDSN', 'Sturen op uitkomsten in plaats van output', 'Kleine AI-Native teams, mensen beslissen', 'Werk stroomt door de AI Agent Pipeline', 'Curated data en governance als fundament'], e: '', r: ['f2', 'teams', 'pipeline', 'governance'] };
     C.aiplat = { g: 'AI Agent Pipeline', x: [], k: ['Eén control plane voor alle teams', 'Bewezen basis naar beneden, verbeteringen omhoog', 'Context reist mee met het werk', 'Consistentie én lokale vrijheid'], e: '', r: ['pipeline', 'aiwf', 'aipol', 'itf'] };
     AIP.forEach((k) => { open[k] = () => self.setState({ sel: k }); });
     C.vpt = { g: 'Agile Release Train', x: [], k: ['Van idee naar voorspelbaar geleverde waarde', 'Elke fase: doel, eigenaar en expliciete criteria', 'WIP-limieten houden de flow gezond', 'DoR vóór planning, DoD vóór release'], e: '', r: ['pm', 'backlog', 'workitems', 'pi'] };
@@ -872,6 +875,7 @@ export function buildView(self) {
     order.splice(order.indexOf(ai ? 'cflow' : 'vpt') + 1, 0, 'ade', 'ee', 'itf');
     order.splice(order.indexOf('teams') + 1, 0, 'sp');
     AI_HIDDEN.forEach((k) => { const i = order.indexOf(k); if (i >= 0) order.splice(i, 1); });
+    if (ai) { const ii = order.indexOf('aiintro'); if (ii >= 0) order.splice(ii, 1); order.unshift('aiintro'); }
     self._order = order;
     self._keys = Object.keys(C);
     // ---- Vraagbalk: snel antwoord uit de inhoud van het Delivery Model ----
@@ -969,6 +973,8 @@ export function buildView(self) {
     if (ai) {
       SPOT.ee = [60, 1036, 222, 104];
       Object.keys(SPOT).forEach((k) => { const [x, y, w, h] = SPOT[k]; if (y < 400) delete SPOT[k]; else SPOT[k] = [x, y + (y >= 826 ? AI_LOW : 0) + AI_SHIFT, w, h]; });
+      // Extra plekken voor de AI-Native rondleiding (in canvascoördinaten).
+      Object.assign(SPOT, { intent: [50, 444, 200, 116], data: [251, 522, 140, 86], aiwf: [522, 554, 1018, 112], governance: [658, 1000, 283, 76] });
     }
     const ell = ([x, y, w, h]) => ({ cx: x + w / 2, cy: y + h / 2, rx: Math.round(w * 0.62 + 22), ry: Math.round(h * 0.62 + 22) });
     const maskOf = (keys) => {
@@ -986,7 +992,7 @@ export function buildView(self) {
       ['customer', 'Waarde bij de klant', 'Met Release on Demand gaat F-101 live op het moment dat het de klant het meest oplevert. Netbeheerders zien hun meterdata nu realtime: dáár ontstaat de waarde.', 'Product Manager en Business Owners'],
       ['sense', 'Leren en verbeteren', 'In de System Demo en Inspect and Adapt kijkt de ART terug: is de beoogde waarde gehaald en wat leren we? De inzichten gaan mee naar de volgende PI. De cirkel is rond.', 'De hele ART']];
     if (ai) { const vi = TOUR.findIndex((t) => t[0] === 'vpt'); if (vi >= 0) TOUR[vi] = ['cflow', 'De continue flow in', 'In AI-Native EDSN gaat de Epic niet door poortjes, maar de continue lus in: discover, specify, build, validate en release. Agents helpen met analyse en specificatie, mensen beslissen over richting en prioriteit.', 'Product Manager en AI Value Architect']; }
-    if (ai) { for (let i = TOUR.length - 1; i >= 0; i--) if (!SPOT[TOUR[i][0]]) TOUR.splice(i, 1); }
+    if (ai) TOUR.splice(0, TOUR.length, ...AI_TOUR.filter((t) => SPOT[t[0]]));
     const tStep = typeof self.state.tour === 'number' ? Math.max(0, Math.min(TOUR.length - 1, self.state.tour)) : null;
     const tourOn = tStep !== null && !cur0;
     const tokAt = (k) => { const [x, y, w] = SPOT[k]; return { x: Math.round(Math.min(1440, Math.max(8, x + w / 2 - 70))), y: Math.round(Math.max(6, y - 44)) }; };
@@ -1116,7 +1122,7 @@ export function buildView(self) {
     };
     const cur = self.state.sel && C[self.state.sel] ? self.state.sel : null;
     const emptyRole = { abbr: '', full: '', fullBr: '', color: '#1B2A5C', tint: '#EEF2F7', theme: '', kern: '', intro: '', wheel: [], doelen: [], ai: [], resp: [], meet: [], afst: '', top: { h: '', t: '' }, left: { h: '', t: '' }, right: { h: '', t: '' }, bottom: { h: '', t: '' }, mandaat: '', kpi: [], relatie: [], ontw: [], strat: '' };
-    let page = { title: '', group: '', summary: '', sections: [], keys: [], related: [], edsn: '', hasEdsn: false, minutes: 3, prev: { title: '', pick: null }, next: { title: '', pick: null }, badgeBg: '#EEF2F7', badgeFg: '#1B2A5C', toc: [], isRole: false, isT4K: false, role: emptyRole, t4k: [], updated: '4 november 2026', cmp: [], hasCmp: false, isSP: false, isVPT: false, isEE: false, isPD: false, isPR: false, isBV: false, isAIART: false, isLACE: false, isCFLOW: false, isAIPIPE: false, isAIWF: false, isAIPOL: false, isAIEV: false, isAIPLAT: false, isVA: false, isAIGOV: false, isDATA: false, isVISION: false, isRM: false, isISC: false, isAITEAMS: false, isTEAMCAP: false, isOD: false, aiRole: '' };
+    let page = { title: '', group: '', summary: '', sections: [], keys: [], related: [], edsn: '', hasEdsn: false, minutes: 3, prev: { title: '', pick: null }, next: { title: '', pick: null }, badgeBg: '#EEF2F7', badgeFg: '#1B2A5C', toc: [], isRole: false, isT4K: false, role: emptyRole, t4k: [], updated: '4 november 2026', cmp: [], hasCmp: false, isSP: false, isVPT: false, isEE: false, isPD: false, isPR: false, isBV: false, isAIART: false, isLACE: false, isCFLOW: false, isAIPIPE: false, isAIWF: false, isAIPOL: false, isAIEV: false, isAIPLAT: false, isVA: false, isAIGOV: false, isDATA: false, isVISION: false, isRM: false, isISC: false, isAITEAMS: false, isTEAMCAP: false, isOD: false, isINTRO: false, aiRole: '' };
     if (cur) {
       const c = C[cur];
       const idx = order.indexOf(cur);
@@ -1190,6 +1196,7 @@ export function buildView(self) {
       if (cur === 'art' && ai) { page.isAIART = true; page.toc.push({ id: 'zes-kenmerken', h: 'Zes kenmerken' }, { id: 'k1', h: '1. Rond producten' }, { id: 'k2', h: '2. Outcome-gedreven' }, { id: 'k3', h: '3. Menselijk oordeel' }, { id: 'k4', h: '4. Innovatie en cadans' }, { id: 'k5', h: '5. Gedeelde AI-workflows' }, { id: 'k6', h: '6. AI-governance' }); page.minutes = 12; }
       if (ai && cur === 'architects') { page.isVA = true; page.sections = []; page.minutes = 14; page.updated = '17 november 2026'; page.toc = [['samenvatting', 'Samenvatting'], ['rol', 'De ontbrekende schakel'], ['blinde-vlekken', 'Drie blinde vlekken'], ['wiel', 'Verantwoordelijkhedenwiel'], ['levenscyclus', 'AI Solution Lifecycle'], ['blueprint', 'Value Blueprint'], ['besluit', 'Het besluit'], ['tracker', '90-dagen tracker'], ['wie', 'Wie doet wat'], ['werkformulieren', 'Werkformulieren'], ['niveaus', 'Op elk niveau'], ['samenwerking', 'Samenwerking'], ['gereedschap', 'AI Risk Council'], ['vertellen', 'Een succes laten reizen'], ['bij-edsn', 'Bij EDSN']].map(([id, h]) => ({ id, h })); }
       if (ai && cur === 'governance') { page.isAIGOV = true; page.sections = []; page.edsn = ''; page.hasEdsn = false; page.group = 'AI-Native EDSN'; page.minutes = 10; page.updated = '20 november 2026'; page.toc = [['samenvatting', 'Samenvatting'], ['kader', 'Het kader in één plaat'], ['verantwoord', 'Verantwoorde AI en regels'], ['agents', 'Toezicht op agents'], ['ethiek', 'Het fundament: ethiek'], ['snelheid', 'Governance op AI-snelheid'], ['wie', 'Wie is aan zet'], ['bij-edsn', 'Bij EDSN']].map(([id, h]) => ({ id, h })); }
+      if (ai && cur === 'aiintro') { page.isINTRO = true; page.sections = []; page.minutes = 5; page.updated = '8 december 2026'; page.toc = [['samenvatting', 'Samenvatting'], ['waarom', 'Waarom nu?'], ['wat-blijft', 'Wat blijft'], ['wat-verandert', 'Wat verandert'], ['vergelijking', 'Basis en AI-Native'], ['voor-jou', 'Wat betekent het voor jou?'], ['waar-staan-we', 'Waar staan we?'], ['verder', 'Hoe verder?']].map(([id, h]) => ({ id, h })); }
       if (ai && cur === 'intent') { page.isISC = true; page.sections = []; page.minutes = 14; page.updated = '5 december 2026'; page.toc = [['samenvatting', 'Samenvatting'], ['drie-pijlers', 'Drie pijlers, één geheel'], ['intentie', 'Intentie: het waarom'], ['strategie-intentie', '· Strategie-intentie'], ['uitvoeringsintentie', '· Uitvoeringsintentie'], ['mensenhanden', '· In mensenhanden'], ['specificaties', 'Specificaties: het wat en hoe'], ['functionaliteit', '· Functionaliteit'], ['policies', '· Policies'], ['context-en-spec', '· Context en specificatie'], ['context', 'Context: het waar'], ['actueel', '· Actueel houden'], ['praktijk', 'In de praktijk'], ['samenwerken', 'Samenwerkingsvoordeel']].map(([id, h]) => ({ id, h })); }
       if (ai && cur === 'roadmap') { page.isRM = true; page.sections = []; page.minutes = 9; page.updated = '5 december 2026'; page.toc = [['samenvatting', 'Samenvatting'], ['waarom', 'Waarom een roadmap?'], ['uitkomstgericht', 'Uitkomstgerichte roadmap'], ['opbouw', 'Zo is hij opgebouwd'], ['mijlpalen', 'Vier soorten mijlpalen'], ['strategisch', 'Strategisch instrument'], ['visie-en-roadmap', 'Visie en roadmap']].map(([id, h]) => ({ id, h })); }
       if (ai && cur === 'vision') { page.isVISION = true; page.sections = []; page.minutes = 8; page.updated = '5 december 2026'; page.toc = [['samenvatting', 'Samenvatting'], ['waarom', 'Waarom een productvisie?'], ['eigenschappen', 'Vier eigenschappen'], ['geloofwaardig', 'Een geloofwaardige visie'], ['stuurt', 'Wat de visie aanstuurt'], ['communiceren', 'De visie communiceren'], ['naar-roadmap', 'Van visie naar roadmap']].map(([id, h]) => ({ id, h })); }
@@ -1250,6 +1257,17 @@ export function buildView(self) {
       bpH: Math.round((ai ? 1260 + AI_SHIFT + AI_LOW : (self.state.pfOpen ? 1260 : 1020)) * (self.state.scale || 1)), artieUrl: p.artieUrl ?? '#', tintA, tintB, tintC, tintD, shadeA, shadeB, shadeC, labelOpacity, ai, coreOn: !ai, t, steps, footer, open, page,
       hasSel: !!cur,
       close: () => self.setState({ sel: null }),
+      startTour: () => self._startTour(),
+      aiWelcome: (() => {
+        let seen = false; try { seen = window.localStorage.getItem('edm-ai-welcome-v1') === '1'; } catch (e) {}
+        const done = () => { try { window.localStorage.setItem('edm-ai-welcome-v1', '1'); } catch (e) {} };
+        return {
+          on: ai && !cur0 && !seen && self.state.aiWelcome !== false && typeof self.state.tour !== 'number',
+          close: () => { done(); self.setState({ aiWelcome: false }); },
+          intro: () => { done(); self.setState({ aiWelcome: false, sel: 'aiintro' }); },
+          tour: () => { done(); self.setState({ aiWelcome: false }); self._startTour(); },
+        };
+      })(),
       setCore: () => self.setState({ mode: 'core', sel: null }),
       setAi: () => { if (!aiLocked) self.setState({ mode: 'ai', sel: null }); },
       aiLocked, aiTitle: aiLocked ? 'AI-Native EDSN komt binnenkort beschikbaar' : 'Bekijk AI-Native EDSN',
