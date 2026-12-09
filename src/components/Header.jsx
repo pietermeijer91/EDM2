@@ -4,13 +4,10 @@ export default function Header({ view }) {
     <>
       <header style={{ height: "76px", padding: "0 40px", display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: "1px solid #E1E6EE", boxSizing: "border-box" }}>
         <button style={{ display: "flex", alignItems: "center", gap: "14px", background: "none", border: "0", padding: "0", cursor: "pointer", fontFamily: "inherit", color: "#1B2A5C" }} onClick={view.close} aria-label="EDSN Delivery Model – home">
-          <span style={{ display: "grid", gridTemplateColumns: "repeat(2, 14px)", gap: "3px" }}>
-            <span style={{ height: "14px", borderRadius: "4px 1px 1px 1px", background: "#0072BC" }} />
-            <span style={{ height: "14px", borderRadius: "1px 4px 1px 1px", background: "#00A6D6" }} />
-            {" "}
-            <span style={{ height: "14px", borderRadius: "1px 1px 1px 4px", background: "#F39200" }} />
-            <span style={{ height: "14px", borderRadius: "1px 1px 4px 1px", background: "#95C11F" }} />
-          </span>
+          {/* Eén ring uit de EDSN-huisstijl (petrol #008789) */}
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="11" fill="none" stroke="#008789" strokeWidth="8" />
+          </svg>
           {" "}
           <span style={{ fontSize: "24px", fontWeight: "700", letterSpacing: "1px" }}>EDSN</span>
           {" "}
